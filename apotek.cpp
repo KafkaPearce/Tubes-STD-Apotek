@@ -1,18 +1,15 @@
 #include "apotek.h"
 
-// ==================== LIST OBAT ====================
+//list obat
+void createListObat(ListObat* L) {
 
-void createListObat(ListObat &L) {
-    // I.S. ListObat L sembarang
-    // F.S. Terbentuk ListObat L kosong (L->first == nullptr)
     if (L != nullptr) {
         L->first = nullptr;
     }
 }
 
-ObatPtr alokasiObat(string kode, string nama, int harga, int stok) {
-    // I.S. kode, nama, harga, dan stok terdefinisi
-    // F.S. Mengembalikan pointer ObatPtr ke node ObatNode baru dengan info terisi dan next = nullptr
+ObatPtr alokasiObat(string& kode, string& nama, int harga, int stok) {
+
     ObatPtr P = new ObatNode;
     P->info.kode = kode;
     P->info.nama = nama;
@@ -22,14 +19,12 @@ ObatPtr alokasiObat(string kode, string nama, int harga, int stok) {
     return P;
 }
 
-void insertObat(ListObat &L, Obat data) {
-    // I.S. ListObat L dan data Obat terdefinisi
-    // F.S. Node obat baru ditambahkan ke akhir ListObat L
-    // sudah ada alokasi langsung
+void insertObat(ListObat* L, Obat data) {
+
     if (L != nullptr) {
         ObatPtr obatbaru = alokasiObat(data.kode, data.nama, data.harga, data.stok);
         if (L->first == nullptr) {
-            L->first = baru;
+            L->first = obatbaru;
         } else {
             ObatPtr Q = L->first;
             while (Q->next != nullptr) {
@@ -40,9 +35,8 @@ void insertObat(ListObat &L, Obat data) {
     }
 }
 
-ObatPtr searchObat(ListObat L, string kode) {
-    // I.S. ListObat L dan kode obat terdefinisi
-    // F.S. Mengembalikan ObatPtr yang cocok dengan kode, atau nullptr jika tidak ditemukan
+ObatPtr searchObat(ListObat L, string& kode) {
+
     ObatPtr P = L.first;
     ObatPtr hasil = nullptr;
     bool found = false;
@@ -56,30 +50,43 @@ ObatPtr searchObat(ListObat L, string kode) {
     return hasil;
 }
 
-void updateStokObat(ListObat &L, string kode, int peubahStock) {
-    // I.S. ListObat L, kode obat, dan perubahan stok delta terdefinisi
-    // F.S. Jika obat ditemukan, stok bertambah/berkurang sebesar peubah stock
-    // untuk mengurangi stock gunakan angka negatif
+void updateStokObat(ListObat* L, string& kode, int peubahStock) {
+
     if (L != nullptr) {
-        ObatPtr target = searchObat(L, kode);
+        ObatPtr target = searchObat(*L, kode);
         if (target != nullptr) {
             target->info.stok = target->info.stok + peubahStock;
         }
     }
 }
 
+void tampilkanSemuaObat(ListObat L) {
+
+    ObatPtr P = L.first;
+    cout << "=== DAFTAR OBAT ===" << endl;
+    if (P == nullptr) {
+        cout << "(Kosong)" << endl;
+    } else {
+        while (P != nullptr) {
+            cout << "Kode: " << P->info.kode
+                 << " | Nama: " << P->info.nama
+                 << " | Harga: " << P->info.harga
+                 << " | Stok: " << P->info.stok << endl;
+            P = P->next;
+        }
+    }
+}
+
+//list resep
 void createListResep(ListResep* L) {
-    // I.S. ListResep L sembarang
-    // F.S. Terbentuk ListResep L kosong (L->first == nullptr)
+
     if (L != nullptr) {
         L->first = nullptr;
     }
 }
 
-// ==================== LIST RESEP ====================
-ResepPtr alokasiResep(string nomor, string namaPasien, string dokter) {
-    // I.S. nomor, namaPasien, dan dokter terdefinisi
-    // F.S. Mengembalikan ResepPtr ke node ResepNode baru dengan info terisi dan next = nullptr
+ResepPtr alokasiResep(string& nomor, string& namaPasien, string& dokter) {
+
     ResepPtr P = new ResepNode;
     P->info.nomor = nomor;
     P->info.namaPasien = namaPasien;
@@ -88,9 +95,8 @@ ResepPtr alokasiResep(string nomor, string namaPasien, string dokter) {
     return P;
 }
 
-void insertResep(ListResep &L, Resep data) {
-    // I.S. ListResep L dan data Resep terdefinisi
-    // F.S. Node resep baru ditambahkan ke akhir ListResep L
+void insertResep(ListResep* L, Resep data) {
+
     if (L != nullptr) {
         ResepPtr Resepbaru = alokasiResep(data.nomor, data.namaPasien, data.dokter);
         if (L->first == nullptr) {
@@ -105,9 +111,8 @@ void insertResep(ListResep &L, Resep data) {
     }
 }
 
-ResepPtr searchResep(ListResep L, string nomor) {
-    // I.S. ListResep L dan nomor resep terdefinisi
-    // F.S. Mengembalikan ResepPtr yang cocok dengan nomor, atau nullptr jika tidak ditemukan
+ResepPtr searchResep(ListResep L, string& nomor) {
+
     ResepPtr P = L.first;
     ResepPtr hasil = nullptr;
     bool found = false;
@@ -122,10 +127,9 @@ ResepPtr searchResep(ListResep L, string nomor) {
 }
 
 void tampilkanSemuaResep(ListResep L) {
-    // I.S. ListResep L terdefinisi
-    // F.S. Seluruh data resep pada L ditampilkan ke layar
+
     ResepPtr P = L.first;
-    cout << "=== DAFTAR RESEP ===\n";
+    cout << "=== DAFTAR RESEP ===" << endl;
     if (P == nullptr) {
         cout << "(Kosong)"<<endl;
     } else {
@@ -138,19 +142,17 @@ void tampilkanSemuaResep(ListResep L) {
     }
 }
 
-// ==================== LIST RELASI ====================
+//relasi
 
 void createListRelasi(ListRelasi* L) {
-    // I.S. ListRelasi L sembarang
-    // F.S. Terbentuk ListRelasi L kosong (L->first == nullptr)
+
     if (L != nullptr) {
         L->first = nullptr;
     }
 }
 
-RelasiPtr alokasiRelasi(string nomorResep, string kodeObat, string dosis, int jumlah) {
-    // I.S. nomorResep, kodeObat, dosis, dan jumlah terdefinisi
-    // F.S. Mengembalikan RelasiPtr ke node RelasiNode baru dengan next = nullptr
+RelasiPtr alokasiRelasi(string& nomorResep, string& kodeObat, string& dosis, int jumlah) {
+
     RelasiPtr P = new RelasiNode;
     P->nomorResep = nomorResep;
     P->kodeObat = kodeObat;
@@ -160,9 +162,8 @@ RelasiPtr alokasiRelasi(string nomorResep, string kodeObat, string dosis, int ju
     return P;
 }
 
-void insertRelasi(ListRelasi &L, string nomorResep, string kodeObat, string dosis, int jumlah) {
-    // I.S. ListRelasi L, nomorResep, kodeObat, dosis, dan jumlah terdefinisi
-    // F.S. Node relasi baru ditambahkan ke akhir ListRelasi L
+void insertRelasi(ListRelasi* L, string& nomorResep, string& kodeObat, string& dosis, int jumlah) {
+
     if (L != nullptr) {
         RelasiPtr Relasibaru = alokasiRelasi(nomorResep, kodeObat, dosis, jumlah);
         if (L->first == nullptr) {
@@ -178,8 +179,7 @@ void insertRelasi(ListRelasi &L, string nomorResep, string kodeObat, string dosi
 }
 
 RelasiPtr searchRelasi(ListRelasi L, string& nomorResep, string& kodeObat) {
-    // I.S. ListRelasi L, nomorResep, dan kodeObat terdefinisi
-    // F.S. Mengembalikan RelasiPtr yang cocok dengan nomorResep dan kodeObat, atau nullptr jika tidak ada
+
     RelasiPtr P = L.first;
     RelasiPtr hasil = nullptr;
     bool found = false;
@@ -193,9 +193,8 @@ RelasiPtr searchRelasi(ListRelasi L, string& nomorResep, string& kodeObat) {
     return hasil;
 }
 
-int hitungRelasiObat(ListRelasi L, string kodeObat) {
-    // I.S. ListRelasi L dan kodeObat terdefinisi
-    // F.S. Mengembalikan jumlah kemunculan kodeObat pada ListRelasi L
+int hitungRelasiObat(ListRelasi L, string& kodeObat) {
+
     int total = 0;
     RelasiPtr P = L.first;
     while (P != nullptr) {
@@ -207,9 +206,8 @@ int hitungRelasiObat(ListRelasi L, string kodeObat) {
     return total;
 }
 
-void tampilkanRelasiResep(ListRelasi L, string nomorResep) {
-    // I.S. ListRelasi L dan nomorResep terdefinisi
-    // F.S. Menampilkan seluruh item relasi (obat, dosis, jumlah) pada nomorResep
+void tampilkanRelasiResep(ListRelasi L, string& nomorResep) {
+
     RelasiPtr P = L.first;
     bool found = false;
     cout << "ITEM OBAT PADA RESEP [" << nomorResep << "]"<<endl;
@@ -228,10 +226,9 @@ void tampilkanRelasiResep(ListRelasi L, string nomorResep) {
 }
 
 void tampilkanSemuaRelasi(ListRelasi L) {
-    // I.S. ListRelasi L terdefinisi
-    // F.S. Menampilkan seluruh data relasi pada L ke layar
+
     RelasiPtr P = L.first;
-    cout << "=== DAFTAR RELASI RESEP - OBAT ===\n";
+    cout << "=== DAFTAR RELASI RESEP - OBAT ===" << endl;
     if (P == nullptr) {
         cout << "(Kosong)"<<endl;
     } else {
@@ -245,35 +242,234 @@ void tampilkanSemuaRelasi(ListRelasi L) {
     }
 }
 
-// ==================== BST BATCH ====================
+//fungsionalitas khusus
 
-BatchNode alokasiBatch(string kodeObat, int tglKadaluarsa, int stok) {
-    // I.S. kodeObat, tglKadaluarsa (YYYYMMDD), dan stok terdefinisi
-    // F.S. Mengembalikan BatchNode* baru dengan left = nullptr dan right = nullptr
-    BatchNode batchbaru = new BatchNode;
-    baru->kodeObat = kodeObat;
-    baru->tglKadaluarsa = tglKadaluarsa;
-    baru->stok = stok;
-    baru->left = nullptr;
-    baru->right = nullptr;
+int tebusResep(ListResep* resep, ListRelasi* relasi, ListObat* obat, string& nomorResep) {
+
+    int hasil = 0;
+    if (resep != nullptr && relasi != nullptr && obat != nullptr) {
+        if (searchResep(*resep, nomorResep) == nullptr) {
+            cout << "Gagal: resep " << nomorResep << " tidak ditemukan" << endl;
+        } else {
+            bool cukup = true;
+            bool adaItem = false;
+            RelasiPtr P = relasi->first;
+            while (P != nullptr) {
+                if (P->nomorResep == nomorResep) {
+                    adaItem = true;
+                    ObatPtr O = searchObat(*obat, P->kodeObat);
+                    if (O == nullptr) {
+                        cout << "Gagal: obat " << P->kodeObat << " tidak terdaftar" << endl;
+                        cukup = false;
+                    } else if (O->info.stok < P->jumlah) {
+                        cout << "Gagal: stok " << O->info.nama << " tidak cukup (stok "
+                             << O->info.stok << ", butuh " << P->jumlah << ")" << endl;
+                        cukup = false;
+                    }
+                }
+                P = P->next;
+            }
+
+            if (!adaItem) {
+                cout << "Gagal: resep " << nomorResep << " tidak berisi obat" << endl;
+            } else if (cukup) {
+                P = relasi->first;
+                while (P != nullptr) {
+                    if (P->nomorResep == nomorResep) {
+                        updateStokObat(obat, P->kodeObat, -P->jumlah);
+                    }
+                    P = P->next;
+                }
+                cout << "Resep " << nomorResep << " berhasil ditebus" << endl;
+                hasil = 1;
+            }
+        }
+    }
+    return hasil;
+}
+
+void obatPalingSeringDiresepkan(ListRelasi relasi, ListObat obat) {
+
+    int maks = 0;
+    ObatPtr P = obat.first;
+    while (P != nullptr) {
+        int n = hitungRelasiObat(relasi, P->info.kode);
+        if (n > maks) {
+            maks = n;
+        }
+        P = P->next;
+    }
+
+    cout << "=== OBAT PALING SERING DIRESEPKAN ===" << endl;
+    if (maks == 0) {
+        cout << "(Belum ada obat yang diresepkan)" << endl;
+    } else {
+        P = obat.first;
+        while (P != nullptr) {
+            if (hitungRelasiObat(relasi, P->info.kode) == maks) {
+                cout << "- " << P->info.kode << " (" << P->info.nama << "): "
+                     << maks << " resep" << endl;
+            }
+            P = P->next;
+        }
+    }
+}
+
+//batch
+
+// Tanggal disimpan sebagai time_t = jumlah detik sejak 1 Jan 1970 00:00.
+// time_t bisa langsung dibandingkan dengan < > ==, jadi cocok jadi key BST.
+
+time_t waktuSekarang() {
+
+    return time(nullptr);
+}
+
+time_t buatTanggal(int hari, int bulan, int tahun) {
+
+    // obat masih berlaku sampai akhir hari kadaluarsanya (23:59:59)
+    tm t = {};
+    t.tm_mday = hari;
+    t.tm_mon  = bulan - 1;
+    t.tm_year = tahun - 1900;
+    t.tm_hour = 23;
+    t.tm_min  = 59;
+    t.tm_sec  = 59;
+    t.tm_isdst = -1;
+
+    // mktime menormalkan tanggal (31 Feb -> awal Maret); kalau berubah, tanggal tidak ada
+    time_t hasil = mktime(&t);
+    if (hasil != -1) {
+        if (t.tm_mday != hari || t.tm_mon != bulan - 1 || t.tm_year != tahun - 1900) {
+            hasil = -1;
+        }
+    }
+    return hasil;
+}
+
+bool tanggalValid(int hari, int bulan, int tahun) {
+
+    return buatTanggal(hari, bulan, tahun) != -1;
+}
+
+int selisihHari(time_t dari, time_t ke) {
+
+    double detik = difftime(ke, dari);
+    return (int)(detik / 86400.0);
+}
+
+void cetakTanggal(time_t waktu) {
+
+    tm* t = localtime(&waktu);
+    char buffer[11];
+    strftime(buffer, sizeof(buffer), "%d-%m-%Y", t);
+    cout << buffer;
+}
+
+void cetakWaktu(time_t waktu) {
+
+    tm* t = localtime(&waktu);
+    char buffer[20];
+    strftime(buffer, sizeof(buffer), "%d-%m-%Y %H:%M:%S", t);
+    cout << buffer;
+}
+
+//BST
+
+BatchNode* alokasiBatch(string& kodeObat, time_t tglKadaluarsa, int stok) {
+
+    BatchNode* batchbaru = new BatchNode;
+    batchbaru->kodeObat = kodeObat;
+    batchbaru->tglKadaluarsa = tglKadaluarsa;
+    batchbaru->stok = stok;
+    batchbaru->left = nullptr;
+    batchbaru->right = nullptr;
     return batchbaru;
 }
 
+void insertBatch(TreeBatch* root, BatchNode* node) {
+
+    if (root != nullptr && node != nullptr) {
+        if (*root == nullptr) {
+            *root = node;
+        } else if (node->tglKadaluarsa < (*root)->tglKadaluarsa) {
+            insertBatch(&(*root)->left, node);
+        } else {
+            insertBatch(&(*root)->right, node);
+        }
+    }
+}
+
+BatchNode* searchBatch(TreeBatch root, time_t tglKadaluarsa) {
+
+    TreeBatch P = root;
+    BatchNode* hasil = nullptr;
+    bool found = false;
+    while (P != nullptr && !found) {
+        if (P->tglKadaluarsa == tglKadaluarsa) {
+            hasil = P;
+            found = true;
+        } else if (tglKadaluarsa < P->tglKadaluarsa) {
+            P = P->left;
+        } else {
+            P = P->right;
+        }
+    }
+    return hasil;
+}
+
+void tampilkanBatchSebelumTanggal(TreeBatch root, time_t tanggal) {
+
+    if (root != nullptr) {
+        tampilkanBatchSebelumTanggal(root->left, tanggal);
+        if (root->tglKadaluarsa < tanggal) {
+            cout << "- Obat: " << root->kodeObat << " | Exp: ";
+            cetakTanggal(root->tglKadaluarsa);
+            cout << " | Stok: " << root->stok << endl;
+            tampilkanBatchSebelumTanggal(root->right, tanggal);
+        }
+    }
+}
+
+void hapusBatchKadaluarsa(TreeBatch* root, time_t tanggalBatasi) {
+
+    if (root != nullptr && *root != nullptr) {
+        hapusBatchKadaluarsa(&(*root)->left, tanggalBatasi);
+        if ((*root)->tglKadaluarsa < tanggalBatasi) {
+            TreeBatch hapus = *root;
+            *root = hapus->right;
+            delete hapus;
+            hapusBatchKadaluarsa(root, tanggalBatasi);
+        }
+    }
+}
+
 void inorderBatch(TreeBatch root) {
-    // I.S. Akar BST root terdefinisi
-    // F.S. Menampilkan seluruh node batch secara in-order (terurut tglKadaluarsa menaik)
+
     if (root != nullptr) {
         inorderBatch(root->left);
-        cout << "- Obat: " << root->kodeObat
-             << " | Exp: " << root->tglKadaluarsa
-             << " | Stok: " << root->stok <<endl;
+        time_t sekarang = waktuSekarang();
+        cout << "- Obat: " << root->kodeObat << " | Exp: ";
+        cetakTanggal(root->tglKadaluarsa);
+        cout << " | Stok: " << root->stok;
+        if (root->tglKadaluarsa < sekarang) {
+            int lalu = selisihHari(root->tglKadaluarsa, sekarang) + 1;
+            cout << " | SUDAH KADALUARSA (" << lalu << " hari lalu)";
+        } else {
+            int sisa = selisihHari(sekarang, root->tglKadaluarsa);
+            if (sisa == 0) {
+                cout << " | Kadaluarsa HARI INI";
+            } else {
+                cout << " | Sisa " << sisa << " hari";
+            }
+        }
+        cout << endl;
         inorderBatch(root->right);
     }
 }
 
 void tampilkanSemuaBatch(TreeBatch root) {
-    // I.S. Akar BST root terdefinisi
-    // F.S. Menampilkan seluruh batch pada BST root ke layar
+
     cout << "=== DAFTAR BATCH OBAT (BST) ==="<<endl;
     if (root == nullptr) {
         cout << "(Kosong)"<<endl;
